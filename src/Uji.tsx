@@ -326,11 +326,11 @@ const Scene: React.FC<{t: number; f: number}> = ({t, f}) => {
     <fog attach="fog" args={['#9db8dc', 20, 62]} />
     <CamRig s={s} />
     {/* satu matahari hangat di belakang-samping subjek: bayangan jatuh diagonal ke kamera, ambient langit biru dingin */}
-    <hemisphereLight args={['#7fa8e0', '#cbb28a', 0.55]} />
-    <directionalLight position={[6.5, 8.5, -7.5]} intensity={2.7} color="#fff0d2" castShadow
+    <hemisphereLight args={['#7fa8e0', '#cbb28a', 0.80]} />
+    <directionalLight position={[6.5, 8.5, -7.5]} intensity={3.4} color="#fff0d2" castShadow
       shadow-mapSize={[2048, 2048]} shadow-camera-left={-9} shadow-camera-right={9} shadow-camera-top={9}
       shadow-camera-bottom={-9} shadow-camera-near={1} shadow-camera-far={35} shadow-bias={-0.0003} shadow-normalBias={0.02} />
-    <directionalLight position={[-6, 1.6, 9]} intensity={0.95} color="#dfe9f5" />
+    <directionalLight position={[-6, 1.6, 9]} intensity={1.15} color="#dfe9f5" />
     <SetKampung />
     {s.well}
     {s.extra}
