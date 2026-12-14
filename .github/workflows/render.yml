@@ -1,0 +1,40 @@
+name: uji-19-poin
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        options: [test, full]
+        default: test
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {n: 0, frames: "0-98"}
+          - {n: 1, frames: "99-197"}
+          - {n: 2, frames: "198-296"}
+          - {n: 3, frames: "297-395"}
+          - {n: 4, frames: "396-493"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 20, cache: npm}
+      - run: npm ci
+      - run: npx remotion browser ensure
+      - name: render
+        run: |
+          mkdir -p out
+          if [ "${{ inputs.mode }}" = "test" ]; then
+            if [ "${{ matrix.n }}" != "0" ]; then echo "skip"; exit 0; fi
+            npx remotion render src/index.ts Video out/chunk-0.mp4 --frames=280-289 --gl=swangle --codec=h264 --crf=17 --concurrency=4 --muted
+          else
+            npx remotion render src/index.ts Video out/chunk-${{ matrix.n }}.mp4 --frames=${{ matrix.frames }} --gl=swangle --codec=h264 --crf=17 --concurrency=4 --muted
+          fi
+      - uses: actions/upload-artifact@v4
+        if: inputs.mode == 'full' || matrix.n == 0
+        with:
+          name: uji19-chunk-${{ matrix.n }}
+          path: out/chunk-${{ matrix.n }}.mp4
